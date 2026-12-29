@@ -1,4 +1,7 @@
-<!doctype html>
+
+ try{const r=await fetch('assets/data/content.json');if(!r.ok)throw Error('content.json not found');data=await r.json();render();tick();setInterval(tick,1000)}
+ catch(e){document.body.innerHTML='<main style="max-width:650px;margin:50px auto;padding:20px;font-family:sans-serif;color:#eee"><h2>فایل محتوا پیدا نشد</h2><p>مطمئن شو فایل assets/data/content.json کنار index.html آپلود شده باشد.</p></main>'}
+}<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -42,9 +45,6 @@ const $=s=>document.querySelector(s);
 let data, english=false;
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function init(){
- try{const r=await fetch('assets/data/content.json');if(!r.ok)throw Error('content.json not found');data=await r.json();render();tick();setInterval(tick,1000)}
- catch(e){document.body.innerHTML='<main style="max-width:650px;margin:50px auto;padding:20px;font-family:sans-serif;color:#eee"><h2>فایل محتوا پیدا نشد</h2><p>مطمئن شو فایل assets/data/content.json کنار index.html آپلود شده باشد.</p></main>'}
-}
 function render(){
  $('#label').textContent=data.site.label;$('#siteName').textContent=data.site.name;$('#bio').textContent=data.site.bio;$('#status').textContent=data.site.status;$('#footerText').textContent=data.site.footer;$('#revision').textContent=data.site.revision;
  $('#journalList').innerHTML=data.journal.map(x=>`<article class="journal-item"><div class="date">${escapeHTML(x.date)}</div><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('');
