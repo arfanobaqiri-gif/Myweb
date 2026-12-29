@@ -1,62 +1,123 @@
-
- try{const r=await fetch('assets/data/content.json');if(!r.ok)throw Error('content.json not found');data=await r.json();render();tick();setInterval(tick,1000)}
- catch(e){document.body.innerHTML='<main style="max-width:650px;margin:50px auto;padding:20px;font-family:sans-serif;color:#eee"><h2>فایل محتوا پیدا نشد</h2><p>مطمئن شو فایل assets/data/content.json کنار index.html آپلود شده باشد.</p></main>'}
-}<!doctype html>
-<html lang="fa" dir="rtl">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111110">
-<meta name="description" content="آرشیو شخصی مارسل">
 <title>Marcel — Gentleman Web</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono&family=Vazirmatn:wght@400;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#111110;--panel:#171716;--paper:#e9e5dc;--text:#e9e5dc;--muted:#929087;--line:#34332f;--accent:#c96a42;--mono:'JetBrains Mono',monospace;--sans:'Vazirmatn',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.8;min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
-a{color:inherit;text-decoration:none}.wrap{width:min(100% - 36px,650px);margin:auto;position:relative}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);font:11px var(--mono);color:var(--muted);direction:ltr}.top .mark{color:var(--text);letter-spacing:.14em}.tools{display:flex;gap:8px}.tool{border:1px solid var(--line);background:transparent;color:var(--text);padding:6px 10px;border-radius:3px;font:11px var(--mono);cursor:pointer}.hero{padding:62px 0 42px}.eyebrow{font:11px var(--mono);letter-spacing:.12em;color:var(--accent);direction:ltr;text-align:right}.hero h1{font-size:clamp(42px,10vw,68px);font-weight:500;line-height:1.2;margin:13px 0 15px;letter-spacing:-.04em}.latin{font:500 .62em var(--mono);color:var(--muted);direction:ltr;display:inline-block;margin-right:8px;letter-spacing:-.05em}.bio{max-width:510px;color:#b9b5ac;font-size:14px}.status{margin-top:24px;padding:11px 14px;border-right:2px solid var(--accent);background:#191917;color:#d4d0c7;font-size:12px;display:inline-block}.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:27px;color:var(--muted);font:10px var(--mono);direction:ltr}.nav{display:flex;gap:20px;overflow:auto;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:10px var(--mono);direction:ltr}.nav a{white-space:nowrap;color:var(--muted)}.nav a:hover{color:var(--accent)}section{padding:38px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}.section-head h2{font-size:18px;font-weight:500;margin:0}.section-head span{font:10px var(--mono);color:var(--muted);direction:ltr}.journal-item{padding:17px 0;border-top:1px solid var(--line)}.journal-item:first-child{border-top:0}.date{font:10px var(--mono);color:var(--accent);direction:ltr}.journal-item h3{font-size:15px;font-weight:500;margin:5px 0}.journal-item p{font-size:12px;color:var(--muted);margin:0}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.photo{margin:0;position:relative;background:#22221f;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}.photo:first-child{grid-row:span 2;aspect-ratio:auto;min-height:250px}.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}.photo figcaption{position:absolute;bottom:0;right:0;left:0;padding:24px 10px 8px;background:linear-gradient(transparent,#000b);font:10px var(--mono);direction:ltr}.placeholder{height:100%;display:grid;place-items:center;color:#77746c;font:10px var(--mono);direction:ltr;background:linear-gradient(145deg,#24231f,#151513)}.track{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.track-info{min-width:0}.track strong{display:block;font-size:12px;font-weight:500}.track small{color:var(--muted);font:10px var(--mono)}.track a{color:var(--accent);font:10px var(--mono);white-space:nowrap}.playlist-link{display:inline-block;margin:5px 0 14px;border:1px solid var(--line);padding:8px 12px;font-size:11px}.timeline-item{display:grid;grid-template-columns:65px 1fr;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.timeline-item time{font:11px var(--mono);color:var(--accent);direction:ltr}.timeline-item h3{font-size:13px;margin:0;font-weight:500}.timeline-item p{font-size:11px;color:var(--muted);margin:2px 0 0}.socials{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.social{border:1px solid var(--line);padding:12px}.social b{display:block;font:11px var(--mono);direction:ltr}.social span{font-size:10px;color:var(--muted);direction:ltr;display:block}.footer{display:flex;justify-content:space-between;gap:12px;padding:25px 0 35px;color:var(--muted);font:9px var(--mono);direction:ltr}.footer .fa{font-family:var(--sans);direction:rtl}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--paper);color:#171716;padding:8px 14px;font-size:11px;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}body.light{--bg:#e9e5dc;--panel:#fff;--text:#22211e;--muted:#77736b;--line:#c9c4b9}body.light .bio{color:#5c5952}body.light .status{background:#ded9ce;color:#292722}body.light .placeholder{background:linear-gradient(145deg,#d9d4c9,#c8c2b6)}body.light .track a{color:#a64e2e}
-@media(max-width:430px){.hero{padding-top:45px}.gallery{gap:7px}.socials{grid-template-columns:1fr 1fr}.wrap{width:min(100% - 28px,650px)}}
+:root{color-scheme:light;--bg:#ecebe6;--ink:#111110;--mute:#63625b;--line:#c9c7bd}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111110;--ink:#eceae2;--mute:#99978d;--line:#2f2e2a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111110;--ink:#eceae2;--mute:#99978d;--line:#2f2e2a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 Archivo,Vazirmatn,Tahoma,sans-serif;padding:16px;max-width:520px;margin:auto}
+button{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
+[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar,header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mono,small{font:12px 'IBM Plex Mono',Vazirmatn,monospace;color:var(--mute)}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+h1{font-size:46px;font-weight:800;font-stretch:125%;line-height:1.3}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover}
+nav,.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
+h2{font-size:22px;margin:6px 0}
+.item{display:block;border-bottom:1px solid var(--line);padding:12px 0;color:inherit;text-decoration:none}
+summary{cursor:pointer;font-weight:800}
+a.item{display:flex;justify-content:space-between;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.grid button{aspect-ratio:1;padding:0;overflow:hidden;font-size:11px;overflow-wrap:anywhere;color:var(--mute)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+dialog{border:0;border-radius:8px;padding:12px;margin:auto;max-width:94vw;background:var(--bg);color:var(--ink)}
+dialog img{display:block;max-width:100%;max-height:75vh;margin:0 auto 10px}
+dialog::backdrop{background:#000c}
+footer{margin-top:28px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top"><div class="mark">M / ARCHIVE</div><div class="tools"><button class="tool" id="themeBtn">LIGHT</button><button class="tool" id="langBtn">EN</button></div></header>
-<main>
-<section class="hero" id="home" style="border:0">
-<div class="eyebrow" id="label">PERSONAL FILE — 01</div>
-<h1><span id="siteName">مارسل</span><span class="latin">/ MARCEL</span></h1>
-<p class="bio" id="bio"></p>
-<div class="status" id="status"></div>
-<div class="meta"><span id="clock">--:--:--</span><span>DIJON, FR</span><span>PERSONAL ARCHIVE</span></div>
-</section>
-<nav class="nav"><a href="#journal">JOURNAL</a><a href="#gallery">GALLERY</a><a href="#listening">LISTENING</a><a href="#timeline">TIMELINE</a><a href="#contact">CONTACT</a></nav>
-<section id="journal"><div class="section-head"><h2>یادداشت‌ها</h2><span>01 / JOURNAL</span></div><div id="journalList"></div></section>
-<section id="gallery"><div class="section-head"><h2>گالری</h2><span>02 / SELECTED FRAMES</span></div><div class="gallery" id="galleryList"></div></section>
-<section id="listening"><div class="section-head"><h2>در حال گوش دادن</h2><span>03 / LISTENING</span></div><div id="playlistName"></div><div id="trackList"></div></section>
-<section id="timeline"><div class="section-head"><h2>خط زمانی</h2><span>04 / TIMELINE</span></div><div id="timelineList"></div></section>
-<section id="contact"><div class="section-head"><h2>پیدایم کن</h2><span>05 / ELSEWHERE</span></div><div class="socials" id="socialList"></div></section>
-</main>
-<footer class="footer"><span id="revision">REV. 2026</span><span class="fa" id="footerText"></span></footer>
-</div><div class="toast" id="toast"></div>
+<div class="bar"><span class="mono" data-i="brand"></span><span><button id="theme"></button> <button id="lang"></button></span></div>
+<header>
+  <div><span class="mono" data-i="file"></span><h1 data-i="name"></h1><div class="mono"><span id="clock"></span> · <span data-i="city"></span></div></div>
+  <img class="avatar" id="avatar" alt="">
+</header>
+<nav id="nav"></nav>
+<p id="warn" class="mono" hidden>content.json has an error. Showing sample content.</p>
+<main id="main"></main>
+<footer class="mono" data-i="rev"></footer>
+<dialog id="box" dir="ltr"><img alt=""><div class="bar"><button id="prev">‹</button><button id="close">✕</button><button id="next">›</button></div></dialog>
 <script>
+const UI={
+  en:{brand:'M / ARCHIVE',file:'PERSONAL FILE — 01',name:'Marcel',city:'DIJON, FR',rev:'PERSONAL ARCHIVE · REV. 2026',journal:'Journal',gallery:'Gallery',listening:'Listening',timeline:'Timeline',contact:'Contact',light:'Light',dark:'Dark',other:'فارسی',open:'Play'},
+  fa:{brand:'M / آرشیو',file:'پرونده شخصی — ۰۱',name:'مارسل',city:'دیژون، فرانسه',rev:'آرشیو شخصی · ویرایش ۲۰۲۶',journal:'یادداشت‌ها',gallery:'گالری',listening:'موسیقی',timeline:'خط زمانی',contact:'ارتباط',light:'روشن',dark:'تیره',other:'English',open:'پخش'}
+};
+const PAGES=['journal','gallery','listening','timeline','contact'];
+let D={"profile":"assets/images/profile.jpg","journal":[{"date":{"en":"December 2026","fa":"دی ۱۴۰۵"},"title":{"en":"First note","fa":"اولین یادداشت"},"text":{"en":"Write your note here.","fa":"یادداشتت رو اینجا بنویس."}}],"gallery":[{"name":{"en":"Me","fa":"خودم"},"photos":["assets/images/me-1.jpg","assets/images/me-2.jpg","assets/images/me-3.jpg"]},{"name":{"en":"Nature","fa":"طبیعت"},"photos":["assets/images/nature-1.jpg","assets/images/nature-2.jpg","assets/images/nature-3.jpg"]}],"listening":[{"title":"Song name","artist":"Artist","link":""}],"timeline":[{"date":{"en":"2026","fa":"۱۴۰۵"},"title":{"en":"This site was born","fa":"این سایت ساخته شد"}}],"links":[{"name":{"en":"Instagram","fa":"اینستاگرام"},"handle":"@bmw_eb5","url":"https://www.instagram.com/bmw_eb5?igsi=MXB1OGY3ZHJxcG94bw=="},{"name":{"en":"TikTok","fa":"تیک‌تاک"},"handle":"@m05eb5","url":"https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU"},{"name":{"en":"YouTube","fa":"یوتیوب"},"handle":"@bmwzeyn","url":"https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF"},{"name":{"en":"Telegram","fa":"تلگرام"},"handle":{"en":"Channel","fa":"کانال"},"url":"https://t.me/+-2Piq_zlvRQ1N2Nk"}]}, lang='en', cat=0, list=[], at=0;
+const bad=new Set(), root=document.documentElement;
 const $=s=>document.querySelector(s);
-let data, english=false;
-const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function init(){
-function render(){
- $('#label').textContent=data.site.label;$('#siteName').textContent=data.site.name;$('#bio').textContent=data.site.bio;$('#status').textContent=data.site.status;$('#footerText').textContent=data.site.footer;$('#revision').textContent=data.site.revision;
- $('#journalList').innerHTML=data.journal.map(x=>`<article class="journal-item"><div class="date">${escapeHTML(x.date)}</div><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></article>`).join('');
- $('#galleryList').innerHTML=data.gallery.map(x=>`<figure class="photo"><img src="${escapeHTML(x.src)}" alt="${escapeHTML(x.alt)}" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="placeholder" style="display:none">ADD YOUR PHOTO</div><figcaption>${escapeHTML(x.caption)}</figcaption></figure>`).join('');
- $('#playlistName').innerHTML=`<a class="playlist-link" href="${escapeHTML(data.playlist.url)}" target="_blank" rel="noopener">OPEN ${escapeHTML(data.playlist.name)} ↗</a>`;
- $('#trackList').innerHTML=data.playlist.tracks.map((x,i)=>`<div class="track"><div class="track-info"><strong>${String(i+1).padStart(2,'0')} — ${escapeHTML(x.title)}</strong><small>${escapeHTML(x.artist)}</small></div><a href="${escapeHTML(x.url)}" target="_blank" rel="noopener">SPOTIFY ↗</a></div>`).join('');
- $('#timelineList').innerHTML=data.timeline.map(x=>`<article class="timeline-item"><time>${escapeHTML(x.year)}</time><div><h3>${escapeHTML(x.title)}</h3><p>${escapeHTML(x.text)}</p></div></article>`).join('');
- $('#socialList').innerHTML=data.socials.map(x=>`<a class="social" href="${escapeHTML(x.url)}" target="_blank" rel="noopener"><b>${escapeHTML(x.name)} ↗</b><span>${escapeHTML(x.handle)}</span></a>`).join('');
+const t=v=>v&&typeof v==='object'?v[lang]:v;
+function el(tag,text,parent,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
+const page=()=>PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'journal';
+const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function show(i){at=(i+list.length)%list.length;$('#box img').src=list[at]}
+
+const views={
+  journal(m){D.journal.forEach((n,i)=>{
+    const d=el('details','',m,'item');d.open=!i;
+    const s=el('summary',t(n.title)+' ',d);el('small',t(n.date),s);el('p',t(n.text),d);
+  })},
+  gallery(m){
+    const chips=el('div','',m,'chips');
+    D.gallery.forEach((g,i)=>{const b=el('button',t(g.name),chips);b.setAttribute('aria-pressed',i===cat);b.onclick=()=>{cat=i;draw()}});
+    const grid=el('div','',m,'grid'), photos=D.gallery[cat].photos;
+    photos.forEach(src=>{
+      const b=el('button','',grid), img=el('img','',b);img.alt='';
+      img.onerror=()=>{bad.add(src);b.textContent=src.split('/').pop();b.disabled=true};
+      img.onclick=()=>{list=photos.filter(p=>!bad.has(p));show(list.indexOf(src));$('#box').showModal()};
+      img.src=src;
+    });
+  },
+  listening(m){D.listening.forEach(s=>{
+    const d=el(s.link?'a':'div','',m,'item');
+    el('span',t(s.title)+' — '+t(s.artist),d);
+    if(s.link){d.href=s.link;d.target='_blank';d.rel='noopener';el('small',UI[lang].open,d)}
+  })},
+  timeline(m){D.timeline.forEach(e=>{const d=el('div','',m,'item');el('small',t(e.date),d);el('div',t(e.title),d)})},
+  contact(m){D.links.forEach(l=>{
+    const a=el('a','',m,'item');a.href=l.url;a.target='_blank';a.rel='noopener';
+    el('span',t(l.name),a);el('small',t(l.handle),a).dir='auto';
+  })}
+};
+
+function tick(){$('#clock').textContent=new Date().toLocaleTimeString(lang==='fa'?'fa-IR':'en-GB',{timeZone:'Europe/Paris'})}
+
+function draw(){
+  const L=UI[lang];
+  root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
+  document.title=L.name+' — Gentleman Web';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
+  $('#lang').textContent=L.other;
+  $('#theme').textContent=dark()?L.light:L.dark;
+  $('#nav').textContent='';
+  PAGES.forEach(p=>{const b=el('button',L[p],$('#nav'));b.setAttribute('aria-pressed',p===page());b.onclick=()=>location.hash=p});
+  const m=$('#main');m.textContent='';
+  el('h2',L[page()],m);views[page()](m);
+  tick();
 }
-function tick(){const d=new Date();$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(d)}
-$('#themeBtn').onclick=()=>{document.body.classList.toggle('light');$('#themeBtn').textContent=document.body.classList.contains('light')?'DARK':'LIGHT'};
-$('#langBtn').onclick=()=>{english=!english;document.documentElement.lang=english?'en':'fa';document.documentElement.dir=english?'ltr':'rtl';$('#langBtn').textContent=english?'FA':'EN';$('#toast').textContent=english?'Some content remains in Persian; edit content.json to translate it.':'بخش‌های اصلی انگلیسی/فارسی را می‌توانی در فایل محتوا ویرایش کنی.';$('#toast').classList.add('show');setTimeout(()=>$('#toast').classList.remove('show'),2200)};
-init();
+
+$('#lang').onclick=()=>{lang=lang==='en'?'fa':'en';draw()};
+$('#theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';draw()};
+$('#prev').onclick=()=>show(at-1);
+$('#next').onclick=()=>show(at+1);
+$('#close').onclick=()=>$('#box').close();
+onhashchange=draw;
+
+(async()=>{
+  try{
+    const r=await fetch('assets/data/content.json',{cache:'no-cache'});
+    if(r.ok){try{Object.assign(D,await r.json())}catch(e){$('#warn').hidden=false}}
+  }catch(e){}
+  $('#avatar').onerror=e=>e.target.remove();
+  $('#avatar').src=D.profile;
+  draw();setInterval(tick,1000);
+})();
 </script>
-</body></html>
+</body>
+</html>
