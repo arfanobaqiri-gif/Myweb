@@ -1,61 +1,67 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marcel — Gentleman Web</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono&family=Vazirmatn:wght@400;800&display=swap" rel="stylesheet">
+<title>Marcel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#ecebe6;--ink:#111110;--mute:#63625b;--line:#c9c7bd}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111110;--ink:#eceae2;--mute:#99978d;--line:#2f2e2a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#111110;--ink:#eceae2;--mute:#99978d;--line:#2f2e2a}
+:root{color-scheme:light;--base:#dfe9f7;--ink:#22304a;--mute:#56657f;--line:#22304a22;--card:#ffffffc7;--veil:#ffffff33;--accent:#3560c9;--on:#fff;--photo:linear-gradient(160deg,#cfe4fb,#f4eefb 55%,#ffeede)}
+:root[data-theme=dark]{color-scheme:dark;--base:#161e33;--ink:#eef2fb;--mute:#aab5cc;--line:#ffffff24;--card:#1a2338cc;--veil:#0b101c80;--accent:#8fb0ff;--on:#10182a;--photo:linear-gradient(160deg,#1d2b4a,#2b2440)}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.7 Archivo,Vazirmatn,Tahoma,sans-serif;padding:16px;max-width:520px;margin:auto}
-button{font:inherit;font-size:14px;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer}
-[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bar,header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.mono,small{font:12px 'IBM Plex Mono',Vazirmatn,monospace;color:var(--mute)}
-header{padding:22px 0;border-bottom:1px solid var(--line)}
-h1{font-size:46px;font-weight:800;font-stretch:125%;line-height:1.3}
-.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover}
+html{background:var(--base)}
+body{color:var(--ink);font:16px/1.8 'Plus Jakarta Sans',Vazirmatn,Tahoma,sans-serif;padding:16px;max-width:520px;margin:auto}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),var(--photo) center/cover}
+button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
+[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+small{color:var(--mute);font-size:13px}
+h1{font-size:38px;font-weight:700;line-height:1.4}
+h2{font-size:20px;margin-bottom:8px}
+.avatar{width:80px;height:80px;border-radius:50%;object-fit:cover}
 nav,.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
-h2{font-size:22px;margin:6px 0}
-.item{display:block;border-bottom:1px solid var(--line);padding:12px 0;color:inherit;text-decoration:none}
-summary{cursor:pointer;font-weight:800}
+.item{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.item:last-child{border:0}
 a.item{display:flex;justify-content:space-between;gap:10px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.grid button{aspect-ratio:1;padding:0;overflow:hidden;font-size:11px;overflow-wrap:anywhere;color:var(--mute)}
+summary{cursor:pointer;font-weight:700}
+details p{white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid>*{aspect-ratio:1;border-radius:12px;overflow:hidden;padding:0;font-size:11px;overflow-wrap:anywhere;color:var(--mute);border:1px solid var(--line);background:var(--card);-webkit-touch-callout:none;user-select:none}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
-dialog{border:0;border-radius:8px;padding:12px;margin:auto;max-width:94vw;background:var(--bg);color:var(--ink)}
+.locked img{pointer-events:none}
+iframe{display:block;width:100%;height:380px;border:0;border-radius:14px;margin:8px 0}
+.open{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:6px 18px;text-decoration:none}
+dialog{border:0;border-radius:16px;padding:12px;margin:auto;max-width:94vw;background:var(--base);color:var(--ink)}
 dialog img{display:block;max-width:100%;max-height:75vh;margin:0 auto 10px}
-dialog::backdrop{background:#000c}
-footer{margin-top:28px}
+dialog::backdrop{background:#000b}
+footer{text-align:center;padding:14px 0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="bar"><span class="mono" data-i="brand"></span><span><button id="theme"></button> <button id="lang"></button></span></div>
-<header>
-  <div><span class="mono" data-i="file"></span><h1 data-i="name"></h1><div class="mono"><span id="clock"></span> · <span data-i="city"></span></div></div>
-  <img class="avatar" id="avatar" alt="">
+<header class="card">
+  <div class="bar"><small data-i="brand"></small><span><button id="theme"></button> <button id="lang"></button></span></div>
+  <div class="bar"><div><h1 data-i="name"></h1><small><span id="clock"></span> · <span data-i="city"></span></small></div><img class="avatar" id="avatar" alt=""></div>
 </header>
 <nav id="nav"></nav>
-<p id="warn" class="mono" hidden>content.json has an error. Showing sample content.</p>
-<main id="main"></main>
-<footer class="mono" data-i="rev"></footer>
+<p id="warn" class="card" hidden></p>
+<main id="main" class="card"></main>
+<section id="player" class="card" hidden><h2 data-i="listening"></h2><div id="track"></div></section>
+<footer><small data-i="rev"></small></footer>
 <dialog id="box" dir="ltr"><img alt=""><div class="bar"><button id="prev">‹</button><button id="close">✕</button><button id="next">›</button></div></dialog>
 <script>
 const UI={
-  en:{brand:'M / ARCHIVE',file:'PERSONAL FILE — 01',name:'Marcel',city:'DIJON, FR',rev:'PERSONAL ARCHIVE · REV. 2026',journal:'Journal',gallery:'Gallery',listening:'Listening',timeline:'Timeline',contact:'Contact',light:'Light',dark:'Dark',other:'فارسی',open:'Play'},
-  fa:{brand:'M / آرشیو',file:'پرونده شخصی — ۰۱',name:'مارسل',city:'دیژون، فرانسه',rev:'آرشیو شخصی · ویرایش ۲۰۲۶',journal:'یادداشت‌ها',gallery:'گالری',listening:'موسیقی',timeline:'خط زمانی',contact:'ارتباط',light:'روشن',dark:'تیره',other:'English',open:'پخش'}
+  en:{brand:'M / archive',name:'Marcel',city:'Dijon, FR',rev:'Personal archive · 2026',journal:'Journal',gallery:'Gallery',listening:'Listening',timeline:'Timeline',contact:'Contact',light:'Light',dark:'Dark',other:'فارسی',open:'Open in Spotify',soon:'Playlist coming soon'},
+  fa:{brand:'M / آرشیو',name:'مارسل',city:'دیژون، فرانسه',rev:'آرشیو شخصی · ۲۰۲۶',journal:'یادداشت‌ها',gallery:'گالری',listening:'موسیقی',timeline:'خط زمانی',contact:'ارتباط',light:'روشن',dark:'تیره',other:'English',open:'باز کردن در اسپاتیفای',soon:'پلی‌لیست به‌زودی'}
 };
 const PAGES=['journal','gallery','listening','timeline','contact'];
-let D={"profile":"assets/images/profile.jpg","journal":[{"date":{"en":"December 2026","fa":"دی ۱۴۰۵"},"title":{"en":"First note","fa":"اولین یادداشت"},"text":{"en":"Write your note here.","fa":"یادداشتت رو اینجا بنویس."}}],"gallery":[{"name":{"en":"Me","fa":"خودم"},"photos":["assets/images/me-1.jpg","assets/images/me-2.jpg","assets/images/me-3.jpg"]},{"name":{"en":"Nature","fa":"طبیعت"},"photos":["assets/images/nature-1.jpg","assets/images/nature-2.jpg","assets/images/nature-3.jpg"]}],"listening":[{"title":"Song name","artist":"Artist","link":""}],"timeline":[{"date":{"en":"2026","fa":"۱۴۰۵"},"title":{"en":"This site was born","fa":"این سایت ساخته شد"}}],"links":[{"name":{"en":"Instagram","fa":"اینستاگرام"},"handle":"@bmw_eb5","url":"https://www.instagram.com/bmw_eb5?igsi=MXB1OGY3ZHJxcG94bw=="},{"name":{"en":"TikTok","fa":"تیک‌تاک"},"handle":"@m05eb5","url":"https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU"},{"name":{"en":"YouTube","fa":"یوتیوب"},"handle":"@bmwzeyn","url":"https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF"},{"name":{"en":"Telegram","fa":"تلگرام"},"handle":{"en":"Channel","fa":"کانال"},"url":"https://t.me/+-2Piq_zlvRQ1N2Nk"}]}, lang='en', cat=0, list=[], at=0;
+let D={"journal":[{"date":{"en":"December 2026","fa":"دی ۱۴۰۵"},"title":{"en":"First note","fa":"اولین یادداشت"},"text":{"en":"Write your note here.","fa":"یادداشتت رو اینجا بنویس."}}],"background":"assets/images/background.jpg","playlist":{"title":"My Fav","url":"https://open.spotify.com/playlist/0JchcAkZbxg2yZyq7AwoJx"},"gallery":[{"name":{"en":"Me","fa":"خودم"},"zoom":false,"photos":["assets/images/me-1.jpg","assets/images/me-2.jpg","assets/images/me-3.jpg"]},{"name":{"en":"Nature","fa":"طبیعت"},"photos":["assets/images/nature-1.jpg","assets/images/nature-2.jpg","assets/images/nature-3.jpg"]}],"timeline":[{"date":{"en":"2026","fa":"۱۴۰۵"},"title":{"en":"This site was born","fa":"این سایت ساخته شد"}}],"links":[{"name":{"en":"Instagram","fa":"اینستاگرام"},"handle":"@bmw_eb5","url":"https://www.instagram.com/bmw_eb5?igsi=MXB1OGY3ZHJxcG94bw=="},{"name":{"en":"TikTok","fa":"تیک‌تاک"},"handle":"@m05eb5","url":"https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU"},{"name":{"en":"YouTube","fa":"یوتیوب"},"handle":"@bmwzeyn","url":"https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF"},{"name":{"en":"Telegram","fa":"تلگرام"},"handle":{"en":"Channel","fa":"کانال"},"url":"https://t.me/+-2Piq_zlvRQ1N2Nk"}],"profile":"assets/images/profile.jpg"}, lang='en', cat=0, list=[], at=0, made=false;
 const bad=new Set(), root=document.documentElement;
 const $=s=>document.querySelector(s);
 const t=v=>v&&typeof v==='object'?v[lang]:v;
 function el(tag,text,parent,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
 const page=()=>PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'journal';
-const dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
 function show(i){at=(i+list.length)%list.length;$('#box img').src=list[at]}
 
 const views={
@@ -66,19 +72,15 @@ const views={
   gallery(m){
     const chips=el('div','',m,'chips');
     D.gallery.forEach((g,i)=>{const b=el('button',t(g.name),chips);b.setAttribute('aria-pressed',i===cat);b.onclick=()=>{cat=i;draw()}});
-    const grid=el('div','',m,'grid'), photos=D.gallery[cat].photos;
-    photos.forEach(src=>{
-      const b=el('button','',grid), img=el('img','',b);img.alt='';
-      img.onerror=()=>{bad.add(src);b.textContent=src.split('/').pop();b.disabled=true};
-      img.onclick=()=>{list=photos.filter(p=>!bad.has(p));show(list.indexOf(src));$('#box').showModal()};
+    const g=D.gallery[cat], locked=g.zoom===false, grid=el('div','',m,locked?'grid locked':'grid');
+    g.photos.forEach(src=>{
+      const b=el(locked?'div':'button','',grid), img=el('img','',b);img.alt='';img.draggable=false;
+      if(locked)b.oncontextmenu=e=>e.preventDefault();
+      else b.onclick=()=>{list=g.photos.filter(p=>!bad.has(p));show(list.indexOf(src));$('#box').showModal()};
+      img.onerror=()=>{bad.add(src);b.textContent=src.split('/').pop();b.onclick=null};
       img.src=src;
     });
   },
-  listening(m){D.listening.forEach(s=>{
-    const d=el(s.link?'a':'div','',m,'item');
-    el('span',t(s.title)+' — '+t(s.artist),d);
-    if(s.link){d.href=s.link;d.target='_blank';d.rel='noopener';el('small',UI[lang].open,d)}
-  })},
   timeline(m){D.timeline.forEach(e=>{const d=el('div','',m,'item');el('small',t(e.date),d);el('div',t(e.title),d)})},
   contact(m){D.links.forEach(l=>{
     const a=el('a','',m,'item');a.href=l.url;a.target='_blank';a.rel='noopener';
@@ -86,34 +88,53 @@ const views={
   })}
 };
 
+// Built once, so the music keeps playing when you switch tabs
+function player(){
+  const box=$('#track'), p=D.playlist||{}, id=((p.url||'').match(/playlist[\/:]([A-Za-z0-9]+)/)||[])[1];
+  if(!id){box.textContent=UI[lang].soon;return}
+  if(!made){
+    made=true;box.textContent='';
+    el('p',p.title,box);
+    const f=el('iframe','',box);f.title=p.title;f.allow='autoplay; encrypted-media; fullscreen; clipboard-write';f.src='https://open.spotify.com/embed/playlist/'+id;
+    const a=el('a','',box,'open');a.href=p.url;a.target='_blank';a.rel='noopener';
+  }
+  box.querySelector('a').textContent=UI[lang].open;
+}
+
 function tick(){$('#clock').textContent=new Date().toLocaleTimeString(lang==='fa'?'fa-IR':'en-GB',{timeZone:'Europe/Paris'})}
 
 function draw(){
-  const L=UI[lang];
+  const L=UI[lang], cur=page(), m=$('#main');
   root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
-  document.title=L.name+' — Gentleman Web';
+  document.title=L.name;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
   $('#lang').textContent=L.other;
-  $('#theme').textContent=dark()?L.light:L.dark;
+  $('#theme').textContent=root.dataset.theme==='dark'?L.light:L.dark;
   $('#nav').textContent='';
-  PAGES.forEach(p=>{const b=el('button',L[p],$('#nav'));b.setAttribute('aria-pressed',p===page());b.onclick=()=>location.hash=p});
-  const m=$('#main');m.textContent='';
-  el('h2',L[page()],m);views[page()](m);
+  PAGES.forEach(p=>{const b=el('button',L[p],$('#nav'));b.setAttribute('aria-pressed',p===cur);b.onclick=()=>location.hash=p});
+  m.textContent='';
+  m.hidden=cur==='listening';$('#player').hidden=cur!=='listening';
+  if(cur==='listening')player();else{el('h2',L[cur],m);views[cur](m)}
   tick();
 }
 
 $('#lang').onclick=()=>{lang=lang==='en'?'fa':'en';draw()};
-$('#theme').onclick=()=>{root.dataset.theme=dark()?'light':'dark';draw()};
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';draw()};
 $('#prev').onclick=()=>show(at-1);
 $('#next').onclick=()=>show(at+1);
 $('#close').onclick=()=>$('#box').close();
 onhashchange=draw;
 
 (async()=>{
+  const warn=s=>{$('#warn').textContent=s;$('#warn').hidden=false};
   try{
     const r=await fetch('assets/data/content.json',{cache:'no-cache'});
-    if(r.ok){try{Object.assign(D,await r.json())}catch(e){$('#warn').hidden=false}}
+    if(!r.ok)warn('content.json not found. Showing sample content.');
+    else try{Object.assign(D,await r.json())}catch(e){warn('content.json has a typo. Showing sample content.')}
   }catch(e){}
+  const bg=new Image();
+  bg.onload=()=>root.style.setProperty('--photo',`url("${bg.src}")`);
+  bg.src=D.background;
   $('#avatar').onerror=e=>e.target.remove();
   $('#avatar').src=D.profile;
   draw();setInterval(tick,1000);
