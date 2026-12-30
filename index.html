@@ -2,98 +2,142 @@
 <html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marcel</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--base:#dfe9f7;--ink:#22304a;--mute:#56657f;--line:#22304a22;--card:#ffffffc7;--veil:#ffffff33;--accent:#3560c9;--on:#fff;--photo:linear-gradient(160deg,#cfe4fb,#f4eefb 55%,#ffeede)}
-:root[data-theme=dark]{color-scheme:dark;--base:#161e33;--ink:#eef2fb;--mute:#aab5cc;--line:#ffffff24;--card:#1a2338cc;--veil:#0b101c80;--accent:#8fb0ff;--on:#10182a;--photo:linear-gradient(160deg,#1d2b4a,#2b2440)}
+:root{color-scheme:light;--base:#dfe9f7;--ink:#22304a;--mute:#56657f;--line:#22304a22;--card:#ffffffc7;--veil:#ffffff33;--accent:#3560c9;--on:#fff;--dlg:#fff;--photo:linear-gradient(160deg,#cfe4fb,#f4eefb 55%,#ffeede)}
+:root[data-theme=dark]{color-scheme:dark;--base:#161e33;--ink:#eef2fb;--mute:#aab5cc;--line:#ffffff24;--card:#1a2338cc;--veil:#0b101c80;--accent:#8fb0ff;--on:#10182a;--dlg:#161e33;--photo:linear-gradient(160deg,#1d2b4a,#2b2440)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--base)}
-body{color:var(--ink);font:16px/1.8 'Plus Jakarta Sans',Vazirmatn,Tahoma,sans-serif;padding:16px;max-width:520px;margin:auto}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),var(--photo) center/cover}
-button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer}
-[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+html{background:var(--tint,var(--base))}
+body{position:relative;isolation:isolate;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;color:var(--ink);font:16px/1.8 'Plus Jakarta Sans',Vazirmatn,Tahoma,sans-serif;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;padding-bottom:calc(12px + 100lvh - 100svh)}
+/* absolute, not fixed: iOS 26 Safari cuts fixed backgrounds at its toolbars */
+#bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),var(--photo) var(--pos,center)/cover}
+@media (orientation:portrait){#bg{background-image:linear-gradient(var(--veil),var(--veil)),var(--photo-m,var(--photo))}}
+.wrap{flex:1;display:flex;flex-direction:column;width:100%;max-width:720px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.panel{flex:1}
+button{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+[aria-pressed=true],.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+input,textarea{width:100%;font:16px/1.8 'Plus Jakarta Sans',Vazirmatn,sans-serif;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0}
+#msg{display:flex;flex-direction:column}
+textarea{flex:1;min-height:160px;resize:vertical}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
 small{color:var(--mute);font-size:13px}
 h1{font-size:38px;font-weight:700;line-height:1.4}
 h2{font-size:20px;margin-bottom:8px}
 .avatar{width:80px;height:80px;border-radius:50%;object-fit:cover}
-nav,.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
-.item{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.item:last-child{border:0}
-a.item{display:flex;justify-content:space-between;gap:10px}
-summary{cursor:pointer;font-weight:700}
-details p{white-space:pre-line}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 0}
+nav button{padding:6px 2px}
+.chips,.pager{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.pager{justify-content:center;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .grid>*{aspect-ratio:1;border-radius:12px;overflow:hidden;padding:0;font-size:11px;overflow-wrap:anywhere;color:var(--mute);border:1px solid var(--line);background:var(--card);-webkit-touch-callout:none;user-select:none}
 .grid img{width:100%;height:100%;object-fit:cover;display:block}
 .locked img{pointer-events:none}
+.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
 iframe{display:block;width:100%;height:380px;border:0;border-radius:14px;margin:8px 0}
 .open{display:inline-block;background:var(--accent);color:var(--on);border-radius:99px;padding:6px 18px;text-decoration:none}
-dialog{border:0;border-radius:16px;padding:12px;margin:auto;max-width:94vw;background:var(--base);color:var(--ink)}
+dialog{border:0;border-radius:16px;padding:12px;margin:auto;max-width:94vw;background:var(--dlg);color:var(--ink)}
 dialog img{display:block;max-width:100%;max-height:75vh;margin:0 auto 10px}
 dialog::backdrop{background:#000b}
-footer{text-align:center;padding:14px 0}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header class="card">
-  <div class="bar"><small data-i="brand"></small><span><button id="theme"></button> <button id="lang"></button></span></div>
-  <div class="bar"><div><h1 data-i="name"></h1><small><span id="clock"></span> · <span data-i="city"></span></small></div><img class="avatar" id="avatar" alt=""></div>
-</header>
-<nav id="nav"></nav>
-<p id="warn" class="card" hidden></p>
-<main id="main" class="card"></main>
-<section id="player" class="card" hidden><h2 data-i="listening"></h2><div id="track"></div></section>
-<footer><small data-i="rev"></small></footer>
+<div id="bg"></div>
+<div class="wrap">
+  <header class="card">
+    <div class="bar"><small data-i="brand"></small><span><button id="theme"></button> <button id="lang"></button></span></div>
+    <div class="bar"><div><h1 data-i="name"></h1><small><span id="clock"></span> · <span data-i="city"></span></small></div><img class="avatar" id="avatar" alt=""></div>
+  </header>
+  <nav id="nav"></nav>
+  <p id="warn" class="card" hidden></p>
+  <main id="main" class="card panel"></main>
+  <section id="player" class="card panel" hidden><h2 data-i="listening"></h2><div id="track"></div></section>
+  <section id="msg" class="card panel" hidden>
+    <h2 data-i="msgTitle"></h2>
+    <input id="mname" maxlength="60" data-ph="yourName">
+    <textarea id="mtext" maxlength="1000" data-ph="yourMsg"></textarea>
+    <button id="send" class="primary" data-i="send"></button>
+    <p id="status" role="status"></p>
+  </section>
+</div>
 <dialog id="box" dir="ltr"><img alt=""><div class="bar"><button id="prev">‹</button><button id="close">✕</button><button id="next">›</button></div></dialog>
 <script>
+const REPO='https://api.github.com/repos/arfanobaqiri-gif/Myweb/contents/assets/images';
 const UI={
-  en:{brand:'M / archive',name:'Marcel',city:'Dijon, FR',rev:'Personal archive · 2026',journal:'Journal',gallery:'Gallery',listening:'Listening',timeline:'Timeline',contact:'Contact',light:'Light',dark:'Dark',other:'فارسی',open:'Open in Spotify',soon:'Playlist coming soon'},
-  fa:{brand:'M / آرشیو',name:'مارسل',city:'دیژون، فرانسه',rev:'آرشیو شخصی · ۲۰۲۶',journal:'یادداشت‌ها',gallery:'گالری',listening:'موسیقی',timeline:'خط زمانی',contact:'ارتباط',light:'روشن',dark:'تیره',other:'English',open:'باز کردن در اسپاتیفای',soon:'پلی‌لیست به‌زودی'}
+  en:{brand:'Personal archive · 2026',name:'Marcel',city:'Dijon, FR',gallery:'Gallery',listening:'Listening',message:'Message',contact:'Contact',light:'Light',dark:'Dark',other:'فارسی',open:'Open in Spotify',none:'No photos yet',msgTitle:'Leave me a message',yourName:'Your name (optional)',yourMsg:'Write anything…',send:'Send',sending:'Sending…',sent:'Sent. Thank you!',fail:"Couldn't send. Please try again.",off:"Messages aren't set up yet.",empty:'Write a message first.'},
+  fa:{brand:'آرشیو شخصی · ۲۰۲۶',name:'مارسل',city:'دیژون، فرانسه',gallery:'گالری',listening:'موسیقی',message:'پیام',contact:'ارتباط',light:'روشن',dark:'تیره',other:'English',open:'باز کردن در اسپاتیفای',none:'هنوز عکسی نیست',msgTitle:'برام پیام بذار',yourName:'اسمت (اختیاری)',yourMsg:'هر چی دوست داری بنویس…',send:'بفرست',sending:'در حال ارسال…',sent:'فرستاده شد. مرسی!',fail:'ارسال نشد. دوباره امتحان کن.',off:'پیام‌گیر هنوز فعال نشده.',empty:'اول یه چیزی بنویس.'}
 };
-const PAGES=['journal','gallery','listening','timeline','contact'];
-let D={"journal":[{"date":{"en":"December 2026","fa":"دی ۱۴۰۵"},"title":{"en":"First note","fa":"اولین یادداشت"},"text":{"en":"Write your note here.","fa":"یادداشتت رو اینجا بنویس."}}],"background":"assets/images/background.jpg","playlist":{"title":"My Fav","url":"https://open.spotify.com/playlist/0JchcAkZbxg2yZyq7AwoJx"},"gallery":[{"name":{"en":"Me","fa":"خودم"},"zoom":false,"photos":["assets/images/me-1.jpg","assets/images/me-2.jpg","assets/images/me-3.jpg"]},{"name":{"en":"Nature","fa":"طبیعت"},"photos":["assets/images/nature-1.jpg","assets/images/nature-2.jpg","assets/images/nature-3.jpg"]}],"timeline":[{"date":{"en":"2026","fa":"۱۴۰۵"},"title":{"en":"This site was born","fa":"این سایت ساخته شد"}}],"links":[{"name":{"en":"Instagram","fa":"اینستاگرام"},"handle":"@bmw_eb5","url":"https://www.instagram.com/bmw_eb5?igsi=MXB1OGY3ZHJxcG94bw=="},{"name":{"en":"TikTok","fa":"تیک‌تاک"},"handle":"@m05eb5","url":"https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU"},{"name":{"en":"YouTube","fa":"یوتیوب"},"handle":"@bmwzeyn","url":"https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF"},{"name":{"en":"Telegram","fa":"تلگرام"},"handle":{"en":"Channel","fa":"کانال"},"url":"https://t.me/+-2Piq_zlvRQ1N2Nk"}],"profile":"assets/images/profile.jpg"}, lang='en', cat=0, list=[], at=0, made=false;
+const PAGES=['gallery','listening','message','contact'];
+let D={
+  messageKey:'',
+  background:'assets/images/background.jpg',
+  profile:'assets/images/profile.jpg',
+  playlist:{title:'My Fav',url:'https://open.spotify.com/playlist/0JchcAkZbxg2yZyq7AwoJx'},
+  gallery:[
+    {name:{en:'Me',fa:'خودم'},zoom:false,photos:['assets/images/me-1.jpg','assets/images/me-2.jpg','assets/images/me-3.jpg']},
+    {name:{en:'Nature',fa:'طبیعت'},photos:['assets/images/nature-1.jpg','assets/images/nature-2.jpg','assets/images/nature-3.jpg']}
+  ],
+  links:[
+    {name:{en:'Instagram',fa:'اینستاگرام'},handle:'@bmw_eb5',url:'https://www.instagram.com/bmw_eb5?igsi=MXB1OGY3ZHJxcG94bw=='},
+    {name:{en:'TikTok',fa:'تیک‌تاک'},handle:'@m05eb5',url:'https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU'},
+    {name:{en:'YouTube',fa:'یوتیوب'},handle:'@bmwzeyn',url:'https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF'},
+    {name:{en:'Telegram',fa:'تلگرام'},handle:{en:'Channel',fa:'کانال'},url:'https://t.me/+-2Piq_zlvRQ1N2Nk'}
+  ]
+};
+let FILES=null, lang='en', cat=0, pg=0, list=[], at=0, made=false;
 const bad=new Set(), root=document.documentElement;
 const $=s=>document.querySelector(s);
 const t=v=>v&&typeof v==='object'?v[lang]:v;
 function el(tag,text,parent,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
-const page=()=>PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'journal';
+const page=()=>PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'gallery';
+const find=re=>{const f=(FILES||[]).find(n=>re.test(n));return f&&'assets/images/'+f};
 function show(i){at=(i+list.length)%list.length;$('#box img').src=list[at]}
 
+// Every file in assets/images that starts with "me" or "nature" appears by itself
+function photos(g){
+  const listed=g.photos||[];
+  if(!FILES)return listed;
+  const re=new RegExp('^'+(g.prefix||g.name.en)+'([^a-z]|$)','i');
+  const found=FILES.filter(n=>re.test(n)&&/\.(jpe?g|png|webp|gif)$/i.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).map(n=>'assets/images/'+n);
+  return [...new Set([...listed.filter(p=>FILES.includes(p.split('/').pop())),...found])];
+}
+
 const views={
-  journal(m){D.journal.forEach((n,i)=>{
-    const d=el('details','',m,'item');d.open=!i;
-    const s=el('summary',t(n.title)+' ',d);el('small',t(n.date),s);el('p',t(n.text),d);
-  })},
   gallery(m){
     const chips=el('div','',m,'chips');
-    D.gallery.forEach((g,i)=>{const b=el('button',t(g.name),chips);b.setAttribute('aria-pressed',i===cat);b.onclick=()=>{cat=i;draw()}});
-    const g=D.gallery[cat], locked=g.zoom===false, grid=el('div','',m,locked?'grid locked':'grid');
-    g.photos.forEach(src=>{
+    D.gallery.forEach((g,i)=>{const b=el('button',t(g.name),chips);b.setAttribute('aria-pressed',i===cat);b.onclick=()=>{cat=i;pg=0;draw()}});
+    const g=D.gallery[cat], all=photos(g), pages=Math.ceil(all.length/12), locked=g.zoom===false;
+    if(!all.length){el('p',UI[lang].none,m);return}
+    pg=Math.min(pg,pages-1);
+    const grid=el('div','',m,locked?'grid locked':'grid');
+    all.slice(pg*12,pg*12+12).forEach(src=>{
       const b=el(locked?'div':'button','',grid), img=el('img','',b);img.alt='';img.draggable=false;
       if(locked)b.oncontextmenu=e=>e.preventDefault();
-      else b.onclick=()=>{list=g.photos.filter(p=>!bad.has(p));show(list.indexOf(src));$('#box').showModal()};
+      else b.onclick=()=>{list=all.filter(p=>!bad.has(p));show(list.indexOf(src));$('#box').showModal()};
       img.onerror=()=>{bad.add(src);b.textContent=src.split('/').pop();b.onclick=null};
       img.src=src;
     });
+    if(pages>1){
+      const p=el('div','',m,'pager');p.dir='ltr';
+      el('button','‹',p).onclick=()=>{pg=(pg+pages-1)%pages;draw()};
+      el('small',(pg+1)+' / '+pages,p);
+      el('button','›',p).onclick=()=>{pg=(pg+1)%pages;draw()};
+    }
   },
-  timeline(m){D.timeline.forEach(e=>{const d=el('div','',m,'item');el('small',t(e.date),d);el('div',t(e.title),d)})},
   contact(m){D.links.forEach(l=>{
     const a=el('a','',m,'item');a.href=l.url;a.target='_blank';a.rel='noopener';
     el('span',t(l.name),a);el('small',t(l.handle),a).dir='auto';
   })}
 };
 
-// Built once, so the music keeps playing when you switch tabs
 function player(){
-  const box=$('#track'), p=D.playlist||{}, id=((p.url||'').match(/playlist[\/:]([A-Za-z0-9]+)/)||[])[1];
-  if(!id){box.textContent=UI[lang].soon;return}
+  const box=$('#track'), p=D.playlist, id=((p.url||'').match(/playlist[\/:]([A-Za-z0-9]+)/)||[])[1];
+  if(!id)return;
   if(!made){
-    made=true;box.textContent='';
+    made=true;
     el('p',p.title,box);
     const f=el('iframe','',box);f.title=p.title;f.allow='autoplay; encrypted-media; fullscreen; clipboard-write';f.src='https://open.spotify.com/embed/playlist/'+id;
     const a=el('a','',box,'open');a.href=p.url;a.target='_blank';a.rel='noopener';
@@ -108,17 +152,54 @@ function draw(){
   root.lang=lang;root.dir=lang==='fa'?'rtl':'ltr';
   document.title=L.name;
   document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=L[e.dataset.ph]);
   $('#lang').textContent=L.other;
   $('#theme').textContent=root.dataset.theme==='dark'?L.light:L.dark;
   $('#nav').textContent='';
   PAGES.forEach(p=>{const b=el('button',L[p],$('#nav'));b.setAttribute('aria-pressed',p===cur);b.onclick=()=>location.hash=p});
   m.textContent='';
-  m.hidden=cur==='listening';$('#player').hidden=cur!=='listening';
-  if(cur==='listening')player();else{el('h2',L[cur],m);views[cur](m)}
+  m.hidden=cur!=='gallery'&&cur!=='contact';
+  $('#player').hidden=cur!=='listening';
+  $('#msg').hidden=cur!=='message';
+  if(!m.hidden){el('h2',L[cur],m);views[cur](m)}
+  if(cur==='listening')player();
   tick();
 }
 
-$('#lang').onclick=()=>{lang=lang==='en'?'fa':'en';draw()};
+$('#send').onclick=async()=>{
+  const L=UI[lang], s=$('#status'), b=$('#send'), text=$('#mtext').value.trim();
+  if(!text){s.textContent=L.empty;return}
+  if(!D.messageKey){s.textContent=L.off;return}
+  b.disabled=true;s.textContent=L.sending;
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:D.messageKey,subject:'New message from your site',name:$('#mname').value.trim()||'Anonymous',message:text})});
+    if(!(await r.json()).success)throw 0;
+    $('#mtext').value='';s.textContent=L.sent;
+  }catch(e){s.textContent=L.fail}
+  b.disabled=false;
+};
+
+// Tint Safari's bars with the average colour of the photo
+function tint(img){try{
+  const c=document.createElement('canvas');c.width=c.height=1;
+  const x=c.getContext('2d');x.drawImage(img,0,0,1,1);
+  const [r,g,b]=x.getImageData(0,0,1,1).data;
+  root.style.setProperty('--tint',`rgb(${r},${g},${b})`);
+}catch(e){}}
+function load(prop,urls){
+  const u=urls.shift();if(!u)return;
+  const i=new Image();
+  i.onload=()=>{root.style.setProperty(prop,`url("${i.src}")`);if(prop==='--photo')tint(i)};
+  i.onerror=()=>load(prop,urls);
+  i.src=u;
+}
+function backgrounds(){
+  load('--photo',[D.background,find(/^background\./i)].filter(Boolean));
+  load('--photo-m',[D.backgroundMobile,find(/^background-mobile\./i)].filter(Boolean));
+}
+
+$('#lang').onclick=()=>{lang=lang==='en'?'fa':'en';$('#status').textContent='';draw()};
 $('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';draw()};
 $('#prev').onclick=()=>show(at-1);
 $('#next').onclick=()=>show(at+1);
@@ -126,18 +207,21 @@ $('#close').onclick=()=>$('#box').close();
 onhashchange=draw;
 
 (async()=>{
-  const warn=s=>{$('#warn').textContent=s;$('#warn').hidden=false};
+  const warn=s=>{$('#warn').textContent=s;$('#warn').hidden=false}, keep=D.playlist;
   try{
     const r=await fetch('assets/data/content.json',{cache:'no-cache'});
-    if(!r.ok)warn('content.json not found. Showing sample content.');
-    else try{Object.assign(D,await r.json())}catch(e){warn('content.json has a typo. Showing sample content.')}
+    if(!r.ok)warn('content.json not found.');
+    else try{Object.assign(D,await r.json())}catch(e){warn('content.json has a typo.')}
   }catch(e){}
-  const bg=new Image();
-  bg.onload=()=>root.style.setProperty('--photo',`url("${bg.src}")`);
-  bg.src=D.background;
+  if(!D.playlist||!D.playlist.url)D.playlist=keep;
+  if(D.backgroundPosition)root.style.setProperty('--pos',D.backgroundPosition);
   $('#avatar').onerror=e=>e.target.remove();
   $('#avatar').src=D.profile;
-  draw();setInterval(tick,1000);
+  draw();setInterval(tick,1000);backgrounds();
+  try{
+    const r=await fetch(REPO);
+    if(r.ok){FILES=(await r.json()).map(f=>f.name);draw();backgrounds()}
+  }catch(e){}
 })();
 </script>
 </body>
