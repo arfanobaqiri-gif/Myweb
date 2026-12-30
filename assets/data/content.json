@@ -1,5 +1,4 @@
 {
-  "profile": "assets/images/profile.jpg",
   "journal": [
     {
       "date": { "en": "December 2026", "fa": "دی ۱۴۰۵" },
@@ -7,18 +6,18 @@
       "text": { "en": "Write your note here.", "fa": "یادداشتت رو اینجا بنویس." }
     }
   ],
+  "background": "assets/images/background.jpg",
+  "playlist": { "title": "My Fav", "url": "https://open.spotify.com/playlist/0JchcAkZbxg2yZyq7AwoJx" },
   "gallery": [
     {
       "name": { "en": "Me", "fa": "خودم" },
+      "zoom": false,
       "photos": ["assets/images/me-1.jpg", "assets/images/me-2.jpg", "assets/images/me-3.jpg"]
     },
     {
       "name": { "en": "Nature", "fa": "طبیعت" },
       "photos": ["assets/images/nature-1.jpg", "assets/images/nature-2.jpg", "assets/images/nature-3.jpg"]
     }
-  ],
-  "listening": [
-    { "title": "Song name", "artist": "Artist", "link": "" }
   ],
   "timeline": [
     { "date": { "en": "2026", "fa": "۱۴۰۵" }, "title": { "en": "This site was born", "fa": "این سایت ساخته شد" } }
@@ -28,5 +27,6 @@
     { "name": { "en": "TikTok", "fa": "تیک‌تاک" }, "handle": "@m05eb5", "url": "https://www.tiktok.com/@m05eb5?_r=1&_t=ZS-99CpNx7KeJU" },
     { "name": { "en": "YouTube", "fa": "یوتیوب" }, "handle": "@bmwzeyn", "url": "https://youtube.com/@bmwzeyn?si=AXKuG9YaCOVFDSiF" },
     { "name": { "en": "Telegram", "fa": "تلگرام" }, "handle": { "en": "Channel", "fa": "کانال" }, "url": "https://t.me/+-2Piq_zlvRQ1N2Nk" }
-  ]
+  ],
+  "profile": "assets/images/profile.jpg"
 }
